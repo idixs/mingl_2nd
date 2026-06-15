@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>밍글 2주년 — 함께한 2년</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #00a95c;
+    --green-dark: #1A9B6E;
+    --green-light: #E6F9F2;
+    --green-mid: #B2EDDA;
+    --text: #1C1C1C;
+    --text-sub: #6B7280;
+    --text-hint: #9CA3AF;
+    --bg: #FAFAF8;
+    --bg-card: #FFFFFF;
+    --border: #E8E8E4;
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,250,248,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-size: 18px; font-weight: 800; color: var(--green-dark); letter-spacing: -0.04em; }
+  .nav-badge {
+    font-size: 13px; font-weight: 500;
+    background: var(--green-light); color: var(--green-dark);
+    padding: 4px 12px; border-radius: 20px;
+    border: 1px solid var(--green-mid);
+  }
+
+  /* SECTIONS */
+  section { position: relative; }
+
+  /* ── S1 HERO ── */
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    overflow: hidden;
+  }
+  #hero-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 15px; font-weight: 500; letter-spacing: 0.12em;
+    color: var(--green-dark); text-transform: uppercase;
+    margin-bottom: 20px; position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(38px, 6.5vw, 76px);
+    font-weight: 900; line-height: 1.15;
+    letter-spacing: -0.05em;
+    color: var(--text);
+    margin-bottom: 24px; position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero-title em { color: var(--green-dark); font-style: normal; }
+  .hero-sub {
+    font-size: 18px; color: var(--text-sub); line-height: 1.8;
+    max-width: 480px; position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+    margin-bottom: 60px;
+  }
+
+  /* counter row */
+  .counter-row {
+    display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .counter-item { text-align: center; }
+  .counter-num {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900; color: var(--green-dark);
+    letter-spacing: -0.04em; line-height: 1;
+  }
+  .counter-label {
+    font-size: 13px; color: var(--text-hint); margin-top: 6px;
+  }
+  .counter-divider {
+    width: 1px; background: var(--border); align-self: stretch;
+  }
+  .scroll-cue {
+    position: absolute; bottom: 36px;
+    left: 0; right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0; animation: fadeUp 0.7s 1.2s forwards;
+    color: var(--green-dark); font-size: 15px;
+  }
+  .scroll-arrow { width: 20px; height: 20px; border-right: 1.5px solid var(--green-dark); border-bottom: 1.5px solid var(--green-dark); transform: rotate(45deg); animation: bounce 1.4s infinite; }
+
+  /* ── S2 TIMELINE ── */
+  .timeline-section {
+    padding: 120px 24px;
+    max-width: 1180px; margin: 0 auto;
+    text-align: center;
+  }
+  .section-eyebrow {
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green-dark); font-weight: 500; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 900; line-height: 1.2;
+    letter-spacing: -0.04em; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 16px; color: var(--text-sub); line-height: 1.8; margin-bottom: 64px; }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: white;
+    transform: translateX(-50%);
+  }
+  .tl-item {
+    position: relative;
+    width: 50%;
+    margin-bottom: 44px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+    text-align: left;
+  }
+  .tl-item.visible { opacity: 1; transform: translateY(0); }
+  .tl-item:nth-child(odd) {
+    margin-left: 50%;
+    padding-left: 28px;
+  }
+  .tl-item:nth-child(even) {
+    margin-left: 0;
+    padding-right: 28px;
+    text-align: right;
+  }
+  .tl-dot {
+    position: absolute;
+    top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg-card); border: 2px solid var(--green);
+  }
+  .tl-dot.filled { background: var(--green); }
+  .tl-item:nth-child(odd) .tl-dot {
+    left: -7px;
+  }
+  .tl-item:nth-child(even) .tl-dot {
+    right: -7px;
+  }
+  .tl-date { font-size: 13px; color: var(--text-hint); margin-bottom: 4px; font-weight: 500; }
+  .tl-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.02em; }
+  .tl-desc { font-size: 15px; color: var(--text-sub); line-height: 1.7; }
+  .tl-behind {
+    display: inline-block; margin-top: 8px;
+    font-size: 13px; color: var(--green-dark);
+    background: rgba(255,255,255,0.7);
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tl-badge {
+    display: inline-block; margin-top: 8px; margin-left: 6px;
+    font-size: 13px; font-weight: 500;
+    color: #92400E; background: var(--amber-light);
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tl-badge-app {
+    display: inline-block; margin-top: 8px; margin-left: 6px;
+    font-size: 13px; font-weight: 600;
+    color: #1D4ED8; background: #DBEAFE;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tl-badge-center {
+    display: inline-block; margin-top: 8px; margin-left: 6px;
+    font-size: 13px; font-weight: 600;
+    color: #6B21A8; background: #F3E8FF;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tl-badge-new {
+    display: inline-block; margin-top: 8px; margin-left: 6px;
+    font-size: 13px; font-weight: 700;
+    color: #BE123C; background: #FFE4E6;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .tl-item:nth-child(even) .tl-behind,
+  .tl-item:nth-child(even) .tl-badge,
+  .tl-item:nth-child(even) .tl-badge-app,
+  .tl-item:nth-child(even) .tl-badge-center,
+  .tl-item:nth-child(even) .tl-badge-new {
+    margin-left: 0;
+    margin-right: 6px;
+  }
+  .tl-year-marker {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--green-dark);
+    background: white;
+    border: 1px solid var(--green-mid);
+    display: block;
+    width: fit-content;
+    margin: 8px auto 28px;
+    padding: 4px 14px; border-radius: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── S3 DATA ── */
+  .data-section {
+    background-color: #005e49;
+    padding: 120px 24px;
+    text-align: center;
+    color: white;
+  }
+  .data-section .section-eyebrow { color: var(--green); }
+  .data-section .section-title { color: white; margin-bottom: 64px; }
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px; max-width: 1180px; margin: 0 auto;
+  }
+  .data-card {
+    background: #00755a;
+    padding: 40px 24px;
+    text-align: center;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .data-card.visible { opacity: 1; transform: translateY(0); }
+  .data-card:first-child { border-radius: 12px 0 0 12px; }
+  .data-card:last-child { border-radius: 0 12px 12px 0; }
+  .data-num {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 52px; font-weight: 900;
+    color: var(--green); line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+  .data-label { font-size: 15px; color: rgba(255,255,255,1); line-height: 1.5; }
+  .data-meaning { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 6px; }
+
+  /* ── S4 TEAM ── */
+  .team-section { padding: 120px 0; max-width: 1180px; margin: 0 auto; text-align: center; }
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-top: 48px;
+  }
+  .story-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 24px;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+    display: flex; flex-direction: column;
+  }
+  .story-card.visible { opacity: 1; transform: translateY(0); }
+  .story-card:hover { border-color: var(--green-mid); transform: translateY(-2px); transition: all 0.25s; }
+  .story-tag {
+    display: inline-block; font-size: 13px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 16px;
+  }
+  .tag-dev { background: #EFF6FF; color: #1E40AF; }
+  .tag-plan { background: var(--green-light); color: var(--green-dark); }
+  .tag-design { background: #F5F3FF; color: #5B21B6; }
+  .tag-cs { background: var(--amber-light); color: #92400E; }
+  .story-quote {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px; line-height: 1.85; color: var(--text);
+    margin-bottom: 16px; font-weight: 400;
+    letter-spacing: -0.04em; text-align: left;
+    font-style: normal;
+  }
+  .story-quote em { font-style: normal; }
+  .story-quote::before { content: '"'; color: var(--green); font-size: 24px; line-height: 0; vertical-align: -8px; margin-right: 2px; }
+  .story-quote::after { content: '"'; color: var(--green); font-size: 24px; line-height: 0; vertical-align: -8px; margin-left: 2px; }
+  .story-quote { flex: 1; }
+  .story-speaker { font-size: 13px; color: var(--text-hint); margin-top: auto; }
+
+  /* ── S5 STATS FEATURE ── */
+  .stats-section {
+    padding: 120px 24px;
+    background: var(--green-light);
+  }
+  .stats-inner { max-width: 1180px; margin: 0 auto; }
+  .stats-header { margin-bottom: 56px; text-align: center; }
+  .stats-header .section-title { color: var(--text); }
+  .stats-request {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--green-dark);
+    background: white; border: 1px solid var(--green-mid);
+    padding: 6px 14px; border-radius: 20px; margin-bottom: 16px;
+    text-align: center;
+  }
+  .stats-request::before { display: none; }
+
+  .stats-group { margin-bottom: 40px; }
+  .stats-group-label {
+    font-size: 13px; font-weight: 500; color: var(--text-sub);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--green-mid);
+  }
+  .stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .stat-card {
+    background: white; border-radius: 12px; padding: 18px 16px;
+    border: 1px solid rgba(45,190,138,0.15);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .stat-card.visible { opacity: 1; transform: translateY(0); }
+  .stat-card-icon { margin-bottom: 10px; color: var(--green-dark); }
+  .stat-card-name { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .stat-card-desc { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+  .stat-card.warn .stat-card-icon { color: var(--amber); }
+  .stat-card.warn { border-color: rgba(245,158,11,0.2); }
+
+  .detail-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .detail-card {
+    background: white; border-radius: 12px; padding: 18px 16px;
+    border: 1px solid rgba(45,190,138,0.15);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .detail-card.visible { opacity: 1; transform: translateY(0); }
+  .detail-card-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    font-size: 13px; padding: 3px 8px; border-radius: 20px;
+    background: var(--green-light); color: var(--green-dark);
+    border: 1px solid var(--green-mid);
+  }
+
+  /* team message */
+  .stats-message {
+    margin-top: 48px;
+    text-align: center;
+    padding: 36px 40px;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .stats-message.visible { opacity: 1; transform: translateY(0); }
+  .msg-text {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 20px; line-height: 1.9; color: var(--text);
+    margin-bottom: 20px; font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .msg-sig { font-size: 15px; color: var(--text-hint); }
+
+  /* ── S6 CLOSING ── */
+  .closing-section {
+    padding: 80px 24px 40px;
+    text-align: center;
+    max-width: 1180px; margin: 0 auto;
+  }
+  .closing-section .section-title { margin-bottom: 16px; }
+  .closing-section .section-sub { margin-bottom: 40px; }
+  .teaser-list {
+    display: flex; flex-direction: column; gap: 12px;
+    text-align: left; margin-bottom: 48px;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .teaser-list.visible { opacity: 1; transform: translateY(0); }
+  .teaser-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px;
+    font-size: 15px; color: var(--text);
+  }
+  .teaser-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--green-dark); color: white;
+    font-size: 18px; font-weight: 600;
+    padding: 16px 40px; border-radius: 50px;
+    text-decoration: none; letter-spacing: -0.01em;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: var(--green); transform: translateY(-2px); }
+
+  /* ── S6 SURVEY ── */
+  .survey-section {
+    padding: 100px 24px;
+    background: #005e49;
+  }
+  .survey-inner {
+    max-width: 1180px; margin: 0 auto; text-align: center;
+  }
+  .survey-eyebrow {
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--green); font-weight: 500; margin-bottom: 16px;
+  }
+  .survey-title {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 300; color: white;
+    line-height: 1.2; letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+  .survey-title em { color: var(--green); font-style: normal; font-weight: 900; }
+  .survey-desc {
+    font-size: 16px; color: rgba(255,255,255,0.55);
+    line-height: 1.8; margin-bottom: 48px; max-width: 520px;
+    margin-left: auto; margin-right: auto;
+  }
+  .survey-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 48px;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .survey-cards.visible { opacity: 1; transform: translateY(0); }
+  .survey-card {
+    background: #00755a;
+    border-radius: 16px; padding: 24px 20px;
+    text-align: left;
+  }
+  .survey-card-icon {
+    margin-bottom: 12px; color: var(--green);
+  }
+  .survey-card-title {
+    font-size: 18px; font-weight: 700; color: white;
+    margin-bottom: 6px; letter-spacing: -0.02em;
+  }
+  .survey-card-desc {
+    font-size: 15px; color: rgba(255,255,255,0.45); line-height: 1.6;
+  }
+  .survey-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green); color: white;
+    font-size: 18px; font-weight: 700;
+    padding: 18px 44px; border-radius: 50px;
+    text-decoration: none; letter-spacing: -0.02em;
+    transition: background 0.2s, transform 0.2s;
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 0.5s 0.2s, transform 0.5s 0.2s, background 0.2s;
+  }
+  .survey-cta.visible { opacity: 1; transform: translateY(0); }
+  .survey-cta:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .survey-notice {
+    margin-top: 16px; font-size: 15px;
+    color: rgba(255,255,255,0.6); line-height: 1.6;
+    opacity: 0; transition: opacity 0.5s 0.4s;
+  }
+  .survey-notice.visible { opacity: 1; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-logo { font-size: 16px; font-weight: 600; color: var(--green-dark); }
+  .footer-copy { font-size: 13px; color: var(--text-hint); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(5px); }
+  }
+
+  /* ── SIDE NAV ── */
+  .side-nav {
+    position: fixed;
+    left: 36px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: none;
+    border: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+  .side-nav-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .side-nav-track::before {
+    content: '';
+    position: absolute;
+    left: 5.5px;
+    top: 18px;
+    bottom: 18px;
+    width: 1.5px;
+    background: #E0E0DC;
+  }
+  .side-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .side-nav-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #E0E0DC;
+    border: 2px solid #E0E0DC;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .side-nav-item.active .side-nav-dot {
+    background: var(--green);
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(45, 190, 138, 0.15);
+  }
+  .side-nav-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-hint);
+    white-space: nowrap;
+    transition: color 0.3s, font-weight 0.3s;
+  }
+  .side-nav-item.active .side-nav-label {
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1479px) {
+    .side-nav { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-logo { font-size: 16px; }
+    .nav-badge { font-size: 12px; padding: 3px 10px; }
+
+    .hero { padding: 100px 20px 70px; min-height: 100svh; }
+    #hero-lines { opacity: 0.7; }
+    .hero-eyebrow { font-size: 13px; margin-bottom: 16px; }
+    .hero-sub { font-size: 15px; line-height: 1.7; margin-bottom: 40px; }
+
+    .counter-row { gap: 24px; }
+    .counter-divider { display: none; }
+
+    .scroll-cue { font-size: 13px; bottom: 24px; }
+    .scroll-arrow { width: 16px; height: 16px; }
+
+    .timeline-section { padding: 80px 20px; }
+    .section-title { margin-bottom: 12px; }
+    .section-sub { font-size: 14px; margin-bottom: 40px; }
+
+    .timeline::before { left: 6px; }
+    .tl-item { width: 100% !important; margin-left: 0 !important; padding-left: 32px !important; padding-right: 0 !important; text-align: left !important; margin-bottom: 32px; }
+    .tl-item:nth-child(odd) { margin-left: 0; padding-left: 32px; }
+    .tl-item:nth-child(even) { margin-left: 0; padding-right: 0; text-align: left; }
+    .tl-dot { left: 0 !important; right: auto !important; }
+    .tl-item:nth-child(even) .tl-dot { right: auto; left: 0; }
+    .tl-item:nth-child(even) .tl-behind,
+    .tl-item:nth-child(even) .tl-badge,
+    .tl-item:nth-child(even) .tl-badge-app,
+    .tl-item:nth-child(even) .tl-badge-center,
+    .tl-item:nth-child(even) .tl-badge-new { margin-left: 0; margin-right: 6px; }
+    .tl-title { font-size: 16px; }
+    .tl-desc { font-size: 14px; }
+    .tl-year-marker { font-size: 16px; margin: 4px auto 20px; }
+
+    .data-section { padding: 80px 20px; }
+    .data-grid { grid-template-columns: 1fr; gap: 2px; }
+    .data-card { padding: 32px 20px; }
+    .data-card:first-child { border-radius: 12px 12px 0 0; }
+    .data-card:last-child { border-radius: 0 0 12px 12px; }
+    .data-num { font-size: 40px; }
+    .data-label { font-size: 14px; }
+
+    .team-section { padding: 80px 20px; }
+    .story-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
+    .story-card { padding: 24px 20px; }
+    .story-quote { font-size: 14px; line-height: 1.8; }
+
+    .stats-section { padding: 80px 20px; }
+    .stats-cards { grid-template-columns: repeat(2, 1fr); }
+    .detail-cards { grid-template-columns: repeat(2, 1fr); }
+    .stats-message { padding: 24px 16px; }
+    .msg-text { font-size: 17px; line-height: 1.8; }
+
+    .survey-section { padding: 80px 20px; }
+    .survey-cards { grid-template-columns: 1fr; }
+    .survey-card { padding: 20px 18px; }
+    .survey-card-title { font-size: 16px; }
+    .survey-card-desc { font-size: 14px; }
+    .survey-cta { font-size: 15px; padding: 16px 36px; }
+    .survey-notice { font-size: 13px; }
+
+    .closing-section { padding: 60px 20px 32px; }
+    .closing-grid-mobile { grid-template-columns: 1fr !important; }
+
+    .hero-cta { font-size: 15px !important; padding: 10px 20px !important; margin-top: 24px !important; }
+
+    .cta-btn { font-size: 15px; padding: 14px 32px; }
+
+    footer, .site-footer { padding: 24px 20px; flex-direction: column; align-items: center; text-align: center; height: 160px !important; }
+
+    .side-nav { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 90px 16px 60px; }
+    .hero-sub { font-size: 14px; }
+    .hero-sub br, .section-sub br, .survey-desc br, .msg-text br { display: none; }
+    .counter-num { font-size: 32px !important; }
+
+    .timeline-section { padding: 64px 16px; }
+    .data-section { padding: 64px 16px; }
+    .team-section { padding: 64px 16px; }
+    .stats-section { padding: 64px 16px; }
+    .survey-section { padding: 64px 16px; }
+    .closing-section { padding: 48px 16px 24px; }
+    .closing-grid-mobile { padding: 0 16px 60px !important; }
+
+    .stats-cards { grid-template-columns: 1fr; }
+    .detail-cards { grid-template-columns: 1fr; }
+    .data-num { font-size: 36px; }
+    .msg-text { font-size: 16px; }
+
+    .survey-title { line-height: 1.35; }
+    .survey-cta { font-size: 14px; padding: 14px 28px; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- SIDE NAV -->
+<div class="side-nav" aria-label="Chapter navigation">
+  <div class="side-nav-track">
+    <a class="side-nav-item active" href="#sec-home">
+      <span class="side-nav-dot"></span>
+      <span class="side-nav-label">홈</span>
+    </a>
+    <a class="side-nav-item" href="#sec-timeline">
+      <span class="side-nav-dot"></span>
+      <span class="side-nav-label">밍글의 2년</span>
+    </a>
+    <a class="side-nav-item" href="#sec-data">
+      <span class="side-nav-dot"></span>
+      <span class="side-nav-label">숫자로 보는 밍글</span>
+    </a>
+    <a class="side-nav-item" href="#sec-team">
+      <span class="side-nav-dot"></span>
+      <span class="side-nav-label">팀 이야기</span>
+    </a>
+    <a class="side-nav-item" href="#sec-stats">
+      <span class="side-nav-dot"></span>
+      <span class="side-nav-label">상담 통계</span>
+    </a>
+    <a class="side-nav-item" href="#sec-survey">
+      <span class="side-nav-dot"></span>
+      <span class="side-nav-label">설문</span>
+    </a>
+    <a class="side-nav-item" href="#sec-closing">
+      <span class="side-nav-dot"></span>
+      <span class="side-nav-label">앞으로의 밍글</span>
+    </a>
+  </div>
+</div>
+
+<!-- S1: HERO -->
+<section class="hero" id="sec-home">
+  <canvas id="hero-lines" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+  <p class="hero-eyebrow">2ND ANNIVERSARY</p>
+  <h1 class="hero-title"><span style="font-weight:300">선생님들 덕분에,</span><br><em>밍글이 2살</em>이 됐어요</h1>
+  <p class="hero-sub">심리상담 현장 곁에 더 가까이 닿고 싶어 걸어온 2년이었어요.<br>함께해 주셔서 감사해요.</p>
+  <div class="counter-row">
+    <div class="counter-item">
+      <div class="counter-num" data-target="40000" data-suffix="+">0</div>
+      <div class="counter-label">누적 사용자</div>
+    </div>
+    <div class="counter-divider"></div>
+    <div class="counter-item">
+      <div class="counter-num" data-target="730" data-suffix="일+">0</div>
+      <div class="counter-label">함께한 날들</div>
+    </div>
+  </div>
+  <a href="https://idixs.mingl.kr/connect/event_202606" target="_blank" rel="noopener noreferrer" class="hero-cta" style="
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid var(--green-dark);
+    color: var(--green-dark);
+    background: white;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+    transition: color 0.2s, background 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s forwards;
+  " onmouseover="this.style.background='var(--green-dark)';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='var(--green-dark)'">2주년 설문 참여하기 →</a>
+  <div class="scroll-cue" onclick="document.getElementById('sec-timeline').scrollIntoView({behavior:'smooth'})" style="cursor:pointer;">
+    <span>스크롤해서 2년을 돌아봐요</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- S2: TIMELINE -->
+<section id="sec-timeline" style="background-color: #e3f6ed;">
+  <div class="timeline-section">
+    <p class="section-eyebrow">Chapter 01</p>
+    <h2 class="section-title" style="color:var(--green);">밍글이 걸어온 2년</h2>
+    <p class="section-sub">밍글이 처음 탄생한 순간부터, 지금까지<br>상담 현장의 목소리와 함께 걸어온 2년의 여정이에요.</p>
+    <div class="timeline">
+
+      <div class="tl-year-marker">2024</div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2024.06</div>
+        <div class="tl-title">밍글, 세상에 나왔어요</div>
+        <div class="tl-desc">상담사가 오롯이 상담에 집중할 수 있는 환경을 만들고 싶다는<br>마음을 담아 밍글은 시작했습니다.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2024.08</div>
+        <div class="tl-title">모바일 버전 출시</div>
+        <div class="tl-desc">센터 밖에서도 필요한 정보를 확인할 수 있게 되었습니다.</div>
+        <span class="tl-badge">모바일</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2024.09</div>
+        <div class="tl-title">상담 하루 전 자동 알림톡 발송</div>
+        <div class="tl-desc">상담 전 일정 확인의 번거로움을 줄이고, 노쇼 방지 효과는 높였습니다.</div>
+        <span class="tl-behind">상담사 요청</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2024.11</div>
+        <div class="tl-title">밍글 상담사앱 출시</div>
+        <div class="tl-desc">상담 일정을 언제든 확인하고 관리할 수 있는 앱 환경을 마련했습니다.</div>
+        <span class="tl-badge-app">APP</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2024.11</div>
+        <div class="tl-title">내담자에게 검사 결과 전송</div>
+        <div class="tl-desc">결과 전달 과정을 더 간편하게 만들었습니다.</div>
+      </div>
+
+      <div class="tl-year-marker">2025</div>
+      <div style="display:none"></div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2025.02</div>
+        <div class="tl-title">무료검사 4종 출시</div>
+        <div class="tl-desc" style="margin-top:8px; line-height:1.8;">
+          PHQ-9 우울검사 · GAD-7 불안검사 · 스트레스 검사 · 문장완성검사
+        </div>
+        <div class="tl-desc">더 많은 상담 장면에서 부담 없이 검사를 활용할 수 있게 되었습니다.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2025.03</div>
+        <div class="tl-title">기관-내담자 채팅</div>
+        <div class="tl-desc">상담센터-내담자 간 안전한 채팅 환경을 제공합니다.</div>
+        <span class="tl-badge-center">센터 특화</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2025.08</div>
+        <div class="tl-title">Mscore 결과 불러오기</div>
+        <div class="tl-desc">Mscore와 밍글을 오가던 불편함을 줄였습니다.</div>
+        <span class="tl-behind">상담사 요청</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2025.10</div>
+        <div class="tl-title">내담자 대량 등록</div>
+        <div class="tl-desc">최대 100명을 한 번에 등록해 반복 업무의 부담을 덜었습니다.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2025.11</div>
+        <div class="tl-title">가족 구성원에게 일정 알림톡 발송</div>
+        <div class="tl-desc">아동·청소년·부부 상담 등 다양한 상담 장면을 지원합니다.</div>
+        <span class="tl-behind">상담사 요청</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2025.11</div>
+        <div class="tl-title">상담실별 예약 캘린더</div>
+        <div class="tl-desc">상담실을 구분해 일정을 등록하고 관리할 수 있게 되었습니다.</div>
+        <span class="tl-badge-center">센터 특화</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2025.12</div>
+        <div class="tl-title">센터 공유 일지</div>
+        <div class="tl-desc">센터 공유 일지 vs. 개인 일지 구분으로 상담을 더욱 꼼꼼하게<br>기록할 수 있습니다.</div>
+        <span class="tl-badge-center">센터 특화</span>
+      </div>
+
+      <div class="tl-year-marker">2026</div>
+      <div style="display:none"></div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2026.02</div>
+        <div class="tl-title">내담자에게 여러 상담사 배정</div>
+        <div class="tl-desc">다각적 접근이 이루어지는 상담 현장의 니즈를 반영하였습니다.</div>
+        <span class="tl-badge-center">센터 특화</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2026.02</div>
+        <div class="tl-title">상담일지 모아보기</div>
+        <div class="tl-desc">상담 흐름을 한 눈에 파악하고 다음 상담을 준비할 수 있게 되었습니다.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2026.04</div>
+        <div class="tl-title">문서 자유 작성 기능 신설</div>
+        <div class="tl-desc">상담에 필요한 문서를 자유롭게 만들고 활용할 수 있게 되었습니다.</div>
+        <span class="tl-behind">상담사 요청</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-date">2026.06</div>
+        <div class="tl-title">상담 통계</div>
+        <div class="tl-desc">상담 현황을 데이터로 제공해 체계적인 상담 운영을 지원합니다.</div>
+        <span class="tl-behind">상담사 요청</span>
+        <span class="tl-badge-new">NEW</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- S3: DATA -->
+<section class="data-section" id="sec-data">
+  <p class="section-eyebrow">Chapter 02</p>
+  <h2 class="section-title" style="color:white; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; font-size:clamp(28px,4vw,44px); margin-bottom:64px;">숫자로 돌아보는 밍글의 2년</h2>
+  <div class="data-grid">
+    <div class="data-card">
+      <div class="data-num" data-target="40000" data-suffix="+">0</div>
+      <div class="data-label">상담 전문가가<br>밍글과 함께해요</div>
+      <div class="data-meaning">프리랜서부터 기관까지</div>
+    </div>
+    <div class="data-card">
+      <div class="data-num" data-target="120" data-suffix="만+">0</div>
+      <div class="data-label">심리검사가<br>전송됐어요</div>
+      <div class="data-meaning">선생님들이 아낀 수십만 시간</div>
+    </div>
+    <div class="data-card">
+      <div class="data-num" data-target="85" data-suffix="만+">0</div>
+      <div class="data-label">상담 문서가<br>전송됐어요</div>
+      <div class="data-meaning">내담자들의 소중한 기록</div>
+    </div>
+  </div>
+</section>
+
+<!-- S4: TEAM STORIES -->
+<section id="sec-team" style="background-color: #e3f6ed;">
+  <div class="team-section">
+    <p class="section-eyebrow">Chapter 03</p>
+    <h2 class="section-title" style="color:var(--green);">2년을 함께 만들어온 사람들</h2>
+    <p class="section-sub">밍글 팀원들이 처음으로 전하는 이야기예요.<br>선생님들께 조금이라도 더 가까이 닿고 싶다는 마음으로, 꾸준히 고민해왔어요.</p>
+    <div class="story-grid">
+      <div class="story-card">
+        <span class="story-tag tag-plan">기획</span>
+        <p class="story-quote">내담자 정보를 엑셀로 관리하신다는 걸 알았을 때, 그때 처음으로 선생님들이 상담 현장에서 경험하고 계신 불편함을 실감했어요.</p>
+        <p class="story-speaker">밍글 팀원 · 기획</p>
+      </div>
+      <div class="story-card">
+        <span class="story-tag tag-dev">개발</span>
+        <p class="story-quote">검사 전송 3초컷이라고 소개할 때마다 뿌듯한데요, 그 3초를 만드는 데 3개월이 걸렸어요. 그래도 선생님들이 더 편해지신다면, 그 시간은 충분히 가치 있다고 생각해요.</p>
+        <p class="story-speaker">밍글 팀원 · 개발</p>
+      </div>
+      <div class="story-card">
+        <span class="story-tag tag-design">디자인</span>
+        <p class="story-quote">상담 문서 디자인을 처음 할 때, 실제 선생님 한 분께 써보시라고 드렸어요. 한참 쓰시다가 "<em>이거 제가 늘 원하던 거예요.</em>"라고 말씀해주셨는데, 그 한마디가 기억에 남아요.</p>
+        <p class="story-speaker">밍글 팀원 · 디자인</p>
+      </div>
+      <div class="story-card">
+        <span class="story-tag tag-dev">개발</span>
+        <p class="story-quote">보안 채팅 기능 만들 때 제일 많이 고민했어요. 상담 내용은 어떤 경우에도 새면 안 되니까요. 그 부분만큼은 타협하지 않았어요.</p>
+        <p class="story-speaker">밍글 팀원 · 개발</p>
+      </div>
+      <div class="story-card">
+        <span class="story-tag tag-cs">고객지원</span>
+        <p class="story-quote">밍글 덕분에 상담에 더 집중할 수 있게 됐어요. 그 말을 들었을 때, 저희가 왜 이 일을 시작했는지 다시 떠올리게 됐어요.</p>
+        <p class="story-speaker">밍글 팀원 · 고객지원</p>
+      </div>
+      <div class="story-card">
+        <span class="story-tag tag-plan">기획</span>
+        <p class="story-quote">선생님들이 "<em>내 상담 데이터를 정리해서 보고 싶어요.</em>"라고 하실 때마다, 꼭 만들어드리고 싶었어요. 2주년에 드릴 수 있게 돼서 정말 다행이에요.</p>
+        <p class="story-speaker">밍글 팀원 · 기획</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5: STATS FEATURE -->
+<section class="stats-section" id="sec-stats" style="background: #f2f3f6;">
+  <div class="stats-inner">
+    <div class="stats-header">
+      <span class="stats-request">NEW OPEN</span>
+      <p class="section-eyebrow">Chapter 04</p>
+      <h2 class="section-title" style="color:var(--green);">상담 통계</h2>
+      <p class="section-sub" style="color:var(--text-sub);">선생님들께서 오래 기다려 주셨던 그 기능을 2주년 선물로 준비했어요.<br>이제 내 상담실의 숫자를 한눈에 확인하세요.<br>선생님들의 피드백을 바탕으로 구성하였습니다.</p>
+    </div>
+
+    <div style="max-width: 1180px; margin: 0 auto 48px; padding: 0;">
+      <img src="img_stats.png" alt="상담 통계 대시보드" style="width: 100%; border-radius: 16px;">
+    </div>
+
+    <div class="stats-message">
+      <p class="msg-text">선생님들의 피드백으로 밍글은 여기까지 왔습니다.<br>앞으로도 계속 현장의 의견에 귀 기울이겠습니다.<br>감사합니다.</p>
+      <p class="msg-sig">밍글 팀 드림</p>
+    </div>
+    <div style="text-align:center; margin-top: 40px;">
+      <a href="https://mingl.kr/expert/auth" target="_blank" rel="noopener noreferrer" class="cta-btn">밍글 통계 기능 써보기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- S6: SURVEY -->
+<section class="survey-section" id="sec-survey">
+  <div class="survey-inner">
+    <p class="survey-eyebrow">Chapter 05</p>
+    <h2 class="survey-title">선생님들의 목소리를 담아<br><em>밍글의 다음을 준비합니다</em></h2>
+    <p class="survey-desc">작은 의견 하나에도 귀를 기울이겠습니다.<br>소중한 의견이 모여 밍글의 미래로 이어집니다.</p>
+
+    <div class="survey-cards">
+      <div class="survey-card">
+        <div class="survey-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></div>
+        <div class="survey-card-title">통계 기능, 어떠셨나요?</div>
+        <div class="survey-card-desc">새로 출시된 통계 기능에 대한 첫인상을 알려주세요.</div>
+      </div>
+      <div class="survey-card">
+        <div class="survey-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg></div>
+        <div class="survey-card-title">더 필요한 기능이 있으신가요?</div>
+        <div class="survey-card-desc">선생님들의 요청이 밍글의 다음 업데이트가 돼요.</div>
+      </div>
+      <div class="survey-card">
+        <div class="survey-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg></div>
+        <div class="survey-card-title">앞으로의 밍글에 대한 기대</div>
+        <div class="survey-card-desc">정산 기능 등 새로운 방향에 대한 의견을 들을게요.</div>
+      </div>
+    </div>
+
+    <a href="https://idixs.mingl.kr/connect/event_202606" target="_blank" rel="noopener noreferrer" class="survey-cta">2주년 설문 참여하기 →</a>
+    <p class="survey-notice">약 3분 소요 · 응답해 주신 분께 밍글포인트를 드려요</p>
+  </div>
+</section>
+
+<!-- S7: CLOSING -->
+<section id="sec-closing" style="background-color: #F2F3F6;">
+  <div class="closing-section">
+    <p class="section-eyebrow">Chapter 06</p>
+    <h2 class="section-title" style="font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; color:var(--green);">앞으로의 밍글</h2>
+    <p class="section-sub" style="color:var(--text-sub);">좋은 상담사가 오래 일할 수 있는 환경을 만들기 위해<br>밍글은 우리 모두의 다음을 고민합니다.</p>
+  </div>
+  <div class="closing-grid-mobile" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 1180px; margin: 0 auto; padding: 0 24px 80px;">
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; text-align: left;">
+      <div style="margin-bottom: 14px; color: var(--green);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></div>
+      <p style="font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.5;">정산 및 통계 고도화</p>
+      <p style="font-size: 13px; color: var(--text-sub); line-height: 1.6;">더 정교해진 통계와 상담 정산으로, 효율적인 센터 운영을 지원합니다.</p>
+    </div>
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; text-align: left;">
+      <div style="margin-bottom: 14px; color: var(--green);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg></div>
+      <p style="font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.5;">전문가의 성장을 위한 강의</p>
+      <p style="font-size: 15px; color: var(--text-sub); line-height: 1.6;">언제든 찾아볼 수 있는 좋은 강의를 제공합니다.</p>
+    </div>
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; text-align: left;">
+      <div style="margin-bottom: 14px; color: var(--green);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></div>
+      <p style="font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.5;">안전한 동료 네트워크</p>
+      <p style="font-size: 13px; color: var(--text-sub); line-height: 1.6;">전문가가 안심하고 소통할 수 있는 안전한 커뮤니티를 제공합니다.</p>
+    </div>
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; text-align: left;">
+      <div style="margin-bottom: 14px; color: var(--green);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></div>
+      <p style="font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.5;">온라인으로 넓어지는 상담실</p>
+      <p style="font-size: 13px; color: var(--text-sub); line-height: 1.6;">상담이 필요한 내담자에게 더 쉽게 닿을 수 있는 시스템을 제공합니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" style="height: 280px; background: white;"></footer>
+
+<script>
+// Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(eased * target);
+    el.textContent = current.toLocaleString('ko-KR') + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      if (entry.target.classList.contains('counter-num')) {
+        animateCounter(entry.target);
+      }
+      if (entry.target.classList.contains('data-num')) {
+        animateCounter(entry.target);
+      }
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(
+  '.tl-item, .data-card, .story-card, .stat-card, .detail-card, .stats-message, .teaser-list, .data-num, .counter-num, .survey-cards, .survey-cta, .survey-notice'
+).forEach(el => observer.observe(el));
+
+// Stagger delay for grids
+document.querySelectorAll('.story-grid .story-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.08) + 's';
+});
+document.querySelectorAll('.stats-cards .stat-card, .detail-cards .detail-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.07) + 's';
+});
+document.querySelectorAll('.data-grid .data-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.1) + 's';
+});
+
+// Side nav scroll tracking
+const sideNavItems = document.querySelectorAll('.side-nav-item');
+const sections = [
+  document.getElementById('sec-home'),
+  document.getElementById('sec-timeline'),
+  document.getElementById('sec-data'),
+  document.getElementById('sec-team'),
+  document.getElementById('sec-stats'),
+  document.getElementById('sec-survey'),
+  document.getElementById('sec-closing'),
+];
+
+function updateSideNav() {
+  const scrollY = window.scrollY + window.innerHeight / 3;
+  let activeIndex = 0;
+  sections.forEach((sec, i) => {
+    if (sec && sec.offsetTop <= scrollY) {
+      activeIndex = i;
+    }
+  });
+  sideNavItems.forEach((item, i) => {
+    item.classList.toggle('active', i === activeIndex);
+  });
+}
+
+window.addEventListener('scroll', updateSideNav, { passive: true });
+updateSideNav();
+
+sideNavItems.forEach(item => {
+  item.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(item.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// ── HERO RADIATING LINES INTERACTION ──
+(function () {
+  const canvas = document.getElementById('hero-lines');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const hero = document.getElementById('sec-home');
+
+  const LINE_COUNT = 120;
+  const BASE_LEN = 140;
+  const MAX_EXTRA = 180;
+  const INNER_RADIUS = 260;
+  const LINE_COLOR = '#00a95c';
+  const LINE_WIDTH = 1.5;
+  const INFLUENCE_RADIUS = 250;
+
+  let mouseX = -9999, mouseY = -9999;
+  let targetLengths = new Float32Array(LINE_COUNT).fill(BASE_LEN);
+  let currentLengths = new Float32Array(LINE_COUNT).fill(BASE_LEN);
+  const ROTATION_SPEED = 0.0006;
+  let rotation = 0;
+  let w, h, cx, cy, dpr;
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    dpr = window.devicePixelRatio || 1;
+    w = rect.width;
+    h = rect.height;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2;
+  }
+
+  hero.style.position = 'relative';
+  hero.addEventListener('mousemove', function (e) {
+    const rect = hero.getBoundingClientRect();
+    mouseX = e.clientX - rect.left;
+    mouseY = e.clientY - rect.top;
+  });
+  hero.addEventListener('mouseleave', function () {
+    mouseX = -9999;
+    mouseY = -9999;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = LINE_COLOR;
+    ctx.lineWidth = LINE_WIDTH;
+    ctx.lineCap = 'round';
+
+    rotation += ROTATION_SPEED;
+    const angleStep = (Math.PI * 2) / LINE_COUNT;
+
+    for (let i = 0; i < LINE_COUNT; i++) {
+      const angle = angleStep * i - Math.PI / 2 + rotation;
+
+      const tipX = cx + Math.cos(angle) * (INNER_RADIUS + BASE_LEN);
+      const tipY = cy + Math.sin(angle) * (INNER_RADIUS + BASE_LEN);
+      const dx = mouseX - tipX;
+      const dy = mouseY - tipY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const t = Math.max(0, 1 - dist / INFLUENCE_RADIUS);
+      const ease = t * t * (3 - 2 * t);
+      targetLengths[i] = BASE_LEN + MAX_EXTRA * ease;
+
+      currentLengths[i] += (targetLengths[i] - currentLengths[i]) * 0.12;
+
+      const x1 = cx + Math.cos(angle) * INNER_RADIUS;
+      const y1 = cy + Math.sin(angle) * INNER_RADIUS;
+      const x2 = cx + Math.cos(angle) * (INNER_RADIUS + currentLengths[i]);
+      const y2 = cy + Math.sin(angle) * (INNER_RADIUS + currentLengths[i]);
+
+      const alpha = 0.25 + 0.55 * ((currentLengths[i] - BASE_LEN) / MAX_EXTRA);
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+</script>
+
+</body>
+</html>
