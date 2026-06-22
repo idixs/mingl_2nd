@@ -430,24 +430,24 @@
   /* ── S6 SURVEY ── */
   .survey-section {
     padding: 100px 24px;
-    background: #A8D44E;
+    background: #005e49;
   }
   .survey-inner {
     max-width: 1180px; margin: 0 auto; text-align: center;
   }
   .survey-eyebrow {
     font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: #005e49; font-weight: 500; margin-bottom: 16px;
+    color: var(--green); font-weight: 500; margin-bottom: 16px;
   }
   .survey-title {
     font-size: clamp(26px, 4vw, 42px);
-    font-weight: 300; color: #005e49;
+    font-weight: 300; color: white;
     line-height: 1.2; letter-spacing: -0.04em;
     margin-bottom: 16px;
   }
-  .survey-title em { color: #004536; font-style: normal; font-weight: 900; }
+  .survey-title em { color: var(--green); font-style: normal; font-weight: 900; }
   .survey-desc {
-    font-size: 16px; color: #005e49;
+    font-size: 16px; color: rgba(255,255,255,0.55);
     line-height: 1.8; margin-bottom: 48px; max-width: 520px;
     margin-left: auto; margin-right: auto;
   }
@@ -460,7 +460,7 @@
   }
   .survey-cards.visible { opacity: 1; transform: translateY(0); }
   .survey-card {
-    background: white;
+    background: #00755a;
     border-radius: 16px; padding: 24px 20px;
     text-align: left;
   }
@@ -476,7 +476,7 @@
   }
   .survey-cta {
     display: inline-flex; align-items: center; gap: 8px;
-    background: #005e49; color: white;
+    background: var(--green); color: white;
     font-size: 18px; font-weight: 700;
     padding: 18px 44px; border-radius: 50px;
     text-decoration: none; letter-spacing: -0.02em;
@@ -485,7 +485,7 @@
     transition: opacity 0.5s 0.2s, transform 0.5s 0.2s, background 0.2s;
   }
   .survey-cta.visible { opacity: 1; transform: translateY(0); }
-  .survey-cta:hover { background: #004536; transform: translateY(-2px); }
+  .survey-cta:hover { background: #A8D44E; transform: translateY(-2px); }
   .survey-notice {
     margin-top: 16px; font-size: 15px;
     color: rgba(255,255,255,0.6); line-height: 1.6;
@@ -1002,15 +1002,16 @@
 <section class="survey-section" id="sec-survey">
   <div class="survey-inner">
     <p class="survey-eyebrow">Chapter 05</p>
+    <p style="font-size: 72px; margin-bottom: 12px;">🎉</p>
     <h2 class="survey-title">밍글 2주년 기념<br><em>퀴즈 이벤트</em></h2>
     <p class="survey-desc">밍글에 대해 얼마나 알고 계신가요?<br>밍글 퀴즈와 기능 월드컵에 참여해보세요.</p>
 
     <div class="survey-cards" style="grid-template-columns: 1fr; max-width: 50%; margin-left: auto; margin-right: auto;">
       <div class="survey-card" style="text-align: center; padding: 32px 24px;">
-        <div class="survey-card-icon" style="margin-bottom: 8px; display: flex; justify-content: center; color: #005e49;"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg></div>
-        <div class="survey-card-title" style="font-size: 15px; color: #005e49; font-weight: 500; margin-bottom: 4px;">참여만 해도</div>
-        <div class="survey-card-title" style="font-size: 22px; margin-bottom: 12px; color: #005e49;">올리브영 기프티콘 1만원 증정!</div>
-        <div class="survey-card-desc" style="color: #005e49; opacity: 0.6;">참여자 중 100명 추첨 · 당첨자 개별연락</div>
+        <div class="survey-card-icon" style="margin-bottom: 8px; display: flex; justify-content: center; color: var(--green);"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg></div>
+        <div class="survey-card-title" style="font-size: 15px; color: rgba(255,255,255,0.6); font-weight: 500; margin-bottom: 4px;">참여만 해도</div>
+        <div class="survey-card-title" style="font-size: 22px; margin-bottom: 12px;">올리브영 기프티콘 1만원 증정!</div>
+        <div class="survey-card-desc" style="color: rgba(255,255,255,0.5);">참여자 중 100명 추첨 · 당첨자 개별연락</div>
       </div>
     </div>
 
