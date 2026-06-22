@@ -430,24 +430,24 @@
   /* ── S6 SURVEY ── */
   .survey-section {
     padding: 100px 24px;
-    background: #005e49;
+    background: #A8D44E;
   }
   .survey-inner {
     max-width: 1180px; margin: 0 auto; text-align: center;
   }
   .survey-eyebrow {
     font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--green); font-weight: 500; margin-bottom: 16px;
+    color: #005e49; font-weight: 500; margin-bottom: 16px;
   }
   .survey-title {
     font-size: clamp(26px, 4vw, 42px);
-    font-weight: 300; color: white;
+    font-weight: 300; color: #005e49;
     line-height: 1.2; letter-spacing: -0.04em;
     margin-bottom: 16px;
   }
-  .survey-title em { color: var(--green); font-style: normal; font-weight: 900; }
+  .survey-title em { color: #004536; font-style: normal; font-weight: 900; }
   .survey-desc {
-    font-size: 16px; color: rgba(255,255,255,0.55);
+    font-size: 16px; color: #005e49;
     line-height: 1.8; margin-bottom: 48px; max-width: 520px;
     margin-left: auto; margin-right: auto;
   }
@@ -460,7 +460,7 @@
   }
   .survey-cards.visible { opacity: 1; transform: translateY(0); }
   .survey-card {
-    background: #00755a;
+    background: white;
     border-radius: 16px; padding: 24px 20px;
     text-align: left;
   }
@@ -476,7 +476,7 @@
   }
   .survey-cta {
     display: inline-flex; align-items: center; gap: 8px;
-    background: var(--green); color: white;
+    background: #005e49; color: white;
     font-size: 18px; font-weight: 700;
     padding: 18px 44px; border-radius: 50px;
     text-decoration: none; letter-spacing: -0.02em;
@@ -485,7 +485,7 @@
     transition: opacity 0.5s 0.2s, transform 0.5s 0.2s, background 0.2s;
   }
   .survey-cta.visible { opacity: 1; transform: translateY(0); }
-  .survey-cta:hover { background: var(--green-dark); transform: translateY(-2px); }
+  .survey-cta:hover { background: #004536; transform: translateY(-2px); }
   .survey-notice {
     margin-top: 16px; font-size: 15px;
     color: rgba(255,255,255,0.6); line-height: 1.6;
@@ -711,7 +711,7 @@
     </a>
     <a class="side-nav-item" href="#sec-survey">
       <span class="side-nav-dot"></span>
-      <span class="side-nav-label">설문</span>
+      <span class="side-nav-label">퀴즈이벤트</span>
     </a>
     <a class="side-nav-item" href="#sec-closing">
       <span class="side-nav-dot"></span>
@@ -728,7 +728,7 @@
   <p class="hero-sub">심리상담 현장 곁에 더 가까이 닿고 싶어 걸어온 2년이었어요.<br>함께해 주셔서 감사해요.</p>
   <div class="counter-row">
     <div class="counter-item">
-      <div class="counter-num" data-target="40000" data-suffix="+">0</div>
+      <div class="counter-num" data-target="18000" data-suffix="+">0</div>
       <div class="counter-label">누적 사용자</div>
     </div>
     <div class="counter-divider"></div>
@@ -756,7 +756,7 @@
     transition: color 0.2s, background 0.2s;
     opacity: 0;
     animation: fadeUp 0.7s 1s forwards;
-  " onmouseover="this.style.background='var(--green-dark)';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='var(--green-dark)'">2주년 설문 참여하기 →</a>
+  " onmouseover="this.style.background='var(--green-dark)';this.style.color='white'" onmouseout="this.style.background='white';this.style.color='var(--green-dark)'">2주년 퀴즈 참여하기 →</a>
   <div class="scroll-cue" onclick="document.getElementById('sec-timeline').scrollIntoView({behavior:'smooth'})" style="cursor:pointer;">
     <span>스크롤해서 2년을 돌아봐요</span>
     <div class="scroll-arrow"></div>
@@ -916,7 +916,7 @@
   <h2 class="section-title" style="color:white; font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; font-size:clamp(28px,4vw,44px); margin-bottom:64px;">숫자로 돌아보는 밍글의 2년</h2>
   <div class="data-grid">
     <div class="data-card">
-      <div class="data-num" data-target="40000" data-suffix="+">0</div>
+      <div class="data-num" data-target="18000" data-suffix="+">0</div>
       <div class="data-label">상담 전문가가<br>밍글과 함께해요</div>
       <div class="data-meaning">프리랜서부터 기관까지</div>
     </div>
@@ -1002,29 +1002,19 @@
 <section class="survey-section" id="sec-survey">
   <div class="survey-inner">
     <p class="survey-eyebrow">Chapter 05</p>
-    <h2 class="survey-title">선생님들의 목소리를 담아<br><em>밍글의 다음을 준비합니다</em></h2>
-    <p class="survey-desc">작은 의견 하나에도 귀를 기울이겠습니다.<br>소중한 의견이 모여 밍글의 미래로 이어집니다.</p>
+    <h2 class="survey-title">밍글 2주년 기념<br><em>퀴즈 이벤트</em></h2>
+    <p class="survey-desc">밍글에 대해 얼마나 알고 계신가요?<br>밍글 퀴즈와 기능 월드컵에 참여해보세요.</p>
 
-    <div class="survey-cards">
-      <div class="survey-card">
-        <div class="survey-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></div>
-        <div class="survey-card-title">통계 기능, 어떠셨나요?</div>
-        <div class="survey-card-desc">새로 출시된 통계 기능에 대한 첫인상을 알려주세요.</div>
-      </div>
-      <div class="survey-card">
-        <div class="survey-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg></div>
-        <div class="survey-card-title">더 필요한 기능이 있으신가요?</div>
-        <div class="survey-card-desc">선생님들의 요청이 밍글의 다음 업데이트가 돼요.</div>
-      </div>
-      <div class="survey-card">
-        <div class="survey-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg></div>
-        <div class="survey-card-title">앞으로의 밍글에 대한 기대</div>
-        <div class="survey-card-desc">정산 기능 등 새로운 방향에 대한 의견을 들을게요.</div>
+    <div class="survey-cards" style="grid-template-columns: 1fr; max-width: 50%; margin-left: auto; margin-right: auto;">
+      <div class="survey-card" style="text-align: center; padding: 32px 24px;">
+        <div class="survey-card-icon" style="margin-bottom: 8px; display: flex; justify-content: center; color: #005e49;"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg></div>
+        <div class="survey-card-title" style="font-size: 15px; color: #005e49; font-weight: 500; margin-bottom: 4px;">참여만 해도</div>
+        <div class="survey-card-title" style="font-size: 22px; margin-bottom: 12px; color: #005e49;">올리브영 기프티콘 1만원 증정!</div>
+        <div class="survey-card-desc" style="color: #005e49; opacity: 0.6;">참여자 중 100명 추첨 · 당첨자 개별연락</div>
       </div>
     </div>
 
-    <a href="https://idixs.mingl.kr/connect/event_202606" target="_blank" rel="noopener noreferrer" class="survey-cta">2주년 설문 참여하기 →</a>
-    <p class="survey-notice">약 3분 소요 · 응답해 주신 분께 밍글포인트를 드려요</p>
+    <a href="https://idixs.mingl.kr/connect/event_202606" target="_blank" rel="noopener noreferrer" class="survey-cta">2주년 퀴즈 참여하기 →</a>
   </div>
 </section>
 
